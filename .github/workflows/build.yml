@@ -11,7 +11,7 @@ jobs:
       with:
         submodules: recursive
     - name: Setup
-      run: brew install boost capnp google-sparsehash multimarkdown ninja ragel
+      run: brew install boost capnp multimarkdown ninja ragel
     - name: Configure
       run: ./configure
     - name: Build

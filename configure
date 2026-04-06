@@ -23,7 +23,7 @@ else
 	echo >> local.rave "add FLAGS    \"-I${BREW_PREFIX}/include\""
 	echo >> local.rave "add LN_FLAGS \"-L${BREW_PREFIX}/lib\""
 
-	for hdr in boost/{crc,variant}.hpp capnp/{message,serialize-packed}.h sparsehash/dense_hash_map; do
+	for hdr in boost/{crc,variant}.hpp capnp/{message,serialize-packed}.h; do
 		test -f "${BREW_PREFIX}/include/${hdr}" || error "*** dependency missing: ‘${BREW_PREFIX}/include/${hdr}’. Install dependency and/or update ‘local.rave’ with correct path."
 	done
 
