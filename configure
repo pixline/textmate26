@@ -10,18 +10,25 @@ for dep in capnp ninja ragel multimarkdown pgrep pkill; do
 	which -s "$dep" || error "*** dependency missing: ‘${dep}’."
 done
 
+# Detect Homebrew prefix (arm64: /opt/homebrew, Intel: /usr/local)
+if command -v brew >/dev/null 2>&1; then
+	BREW_PREFIX="$(brew --prefix)"
+else
+	BREW_PREFIX="/usr/local"
+fi
+
 if [[ -e local.rave ]]; then
 	echo >&2 "Skipping writing ‘local.rave’: File already exists"
 else
-	echo >> local.rave 'add FLAGS    "-I/usr/local/include"'
-	echo >> local.rave 'add LN_FLAGS "-L/usr/local/lib"'
+	echo >> local.rave "add FLAGS    \"-I${BREW_PREFIX}/include\""
+	echo >> local.rave "add LN_FLAGS \"-L${BREW_PREFIX}/lib\""
 
 	for hdr in boost/{crc,variant}.hpp capnp/{message,serialize-packed}.h sparsehash/dense_hash_map; do
-		test -f "/usr/local/include/${hdr}" || error "*** dependency missing: ‘/usr/local/include/${hdr}’. Install dependency and/or update ‘local.rave’ with correct path."
+		test -f "${BREW_PREFIX}/include/${hdr}" || error "*** dependency missing: ‘${BREW_PREFIX}/include/${hdr}’. Install dependency and/or update ‘local.rave’ with correct path."
 	done
 
 	for lib in capnp kj; do
-		test -f "/usr/local/lib/lib${lib}."* || error "*** dependency missing: ‘/usr/local/lib/lib${lib}.*’. Install dependency and/or update ‘local.rave’ with correct path."
+		test -f "${BREW_PREFIX}/lib/lib${lib}."* || error "*** dependency missing: ‘${BREW_PREFIX}/lib/lib${lib}.*’. Install dependency and/or update ‘local.rave’ with correct path."
 	done
 fi
 
