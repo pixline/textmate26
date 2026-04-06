@@ -28,7 +28,7 @@ else
 	done
 
 	for lib in capnp kj; do
-		test -f "${BREW_PREFIX}/lib/lib${lib}."* || error "*** dependency missing: ‘${BREW_PREFIX}/lib/lib${lib}.*’. Install dependency and/or update ‘local.rave’ with correct path."
+		ls "${BREW_PREFIX}/lib/lib${lib}."* >/dev/null 2>&1 || error "*** dependency missing: ‘${BREW_PREFIX}/lib/lib${lib}.*’. Install dependency and/or update ‘local.rave’ with correct path."
 	done
 fi
 
