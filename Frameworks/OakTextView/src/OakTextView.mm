@@ -3841,12 +3841,12 @@ static char const* kOakMenuItemTitle = "OakMenuItemTitle";
 	ng::index_t pos = dropPosition;
 	documentView->set_drop_marker(dropPosition = ng::index_t());
 
-	NSArray* files = [pboard availableTypeFromArray:@[ NSFilenamesPboardType ]] ? [pboard propertyListForType:NSFilenamesPboardType] : nil;
+	NSArray* files = [pboard availableTypeFromArray:@[ NSPasteboardTypeFileURL ]] ? [pboard readObjectsForClasses:@[ NSURL.class ] options:nil] : nil;
 	if(shouldLink && files)
 	{
 		std::vector<std::string> paths;
-		for(NSString* path in files)
-			paths.push_back(to_s(path));
+		for(NSURL* url in files)
+			paths.push_back(to_s(url.path));
 
 		documentView->set_ranges(ng::range_t(pos));
 		documentView->insert(text::join(paths, "\n"));
